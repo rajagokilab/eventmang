@@ -1,9 +1,9 @@
 // src/pages/Profile.jsx
-import React from 'react';
+import React, { Component } from 'react';
 import { UserContext } from '../context/UserContext';
 
-export default class Profile extends React.Component {
-  static contextType = UserContext; // access context in class component
+export default class Profile extends Component {
+  static contextType = UserContext;
 
   constructor(props) {
     super(props);
@@ -16,25 +16,11 @@ export default class Profile extends React.Component {
   }
 
   componentDidMount() {
-    // simulate fetching profile from context or API
     const { user } = this.context;
     if (user) {
       this.setState({ name: user.name, email: user.email });
     }
-
-    // example of adding an event listener
-    window.addEventListener('beforeunload', this.handleBeforeUnload);
   }
-
-  componentWillUnmount() {
-    // cleanup listener
-    window.removeEventListener('beforeunload', this.handleBeforeUnload);
-  }
-
-  handleBeforeUnload = (e) => {
-    // custom cleanup logic if needed
-    // e.returnValue = ''; // uncomment if you want a browser confirm dialog
-  };
 
   handleChange = (e) => {
     this.setState({ [e.target.name]: e.target.value });
@@ -42,7 +28,6 @@ export default class Profile extends React.Component {
 
   handleSubmit = (e) => {
     e.preventDefault();
-    // perform validation here
     this.setState({ message: 'Profile saved (mock)' });
   };
 

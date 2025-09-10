@@ -1,5 +1,5 @@
 // src/pages/Login.jsx
-import React, { useContext, useState, useEffect } from 'react';
+import React, { useContext, useState } from 'react';
 import { UserContext } from '../context/UserContext';
 import { useNavigate } from 'react-router-dom';
 
@@ -7,13 +7,6 @@ function Login() {
   const { login } = useContext(UserContext);
   const navigate = useNavigate();
   const [form, setForm] = useState({ name: '', email: '' });
-
-  useEffect(() => {
-    document.title = 'Login — My LMS';
-    return () => {
-      document.title = 'My LMS';
-    };
-  }, []);
 
   const handleChange = (e) =>
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -32,7 +25,7 @@ function Login() {
           name="name"
           value={form.name}
           onChange={handleChange}
-          placeholder="Your name"
+          placeholder="Name"
         />
       </div>
       <div>
@@ -40,10 +33,10 @@ function Login() {
           name="email"
           value={form.email}
           onChange={handleChange}
-          placeholder="email"
+          placeholder="Email"
         />
       </div>
-      <button type="submit">Log in</button>
+      <button type="submit">Log In</button>
     </form>
   );
 }
